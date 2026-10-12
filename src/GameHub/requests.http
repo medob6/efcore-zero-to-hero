@@ -1,0 +1,52 @@
+@host = http://localhost:5000
+
+### Create player 1
+POST {{host}}/api/players
+Content-Type: application/json
+
+{
+  "username": "alice"
+}
+
+### Create player 2
+POST {{host}}/api/players
+Content-Type: application/json
+
+{
+  "username": "bob"
+}
+
+### List players
+GET {{host}}/api/players?page=1&pageSize=20
+
+### Create tournament
+POST {{host}}/api/tournaments
+Content-Type: application/json
+
+{
+  "name": "42 Pong Cup",
+  "startsAt": "2026-10-12T15:00:00Z"
+}
+
+### Create match (replace IDs)
+POST {{host}}/api/matches
+Content-Type: application/json
+
+{
+  "tournamentId": 1,
+  "playerIds": [1, 2]
+}
+
+### Submit result
+POST {{host}}/api/matches/1/result
+Content-Type: application/json
+
+{
+  "scores": [
+    { "playerId": 1, "score": 11 },
+    { "playerId": 2, "score": 7 }
+  ]
+}
+
+### Tournament details
+GET {{host}}/api/tournaments/1

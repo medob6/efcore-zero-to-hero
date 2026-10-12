@@ -1,0 +1,2 @@
+CREATE DATABASE efcore_labs;
+CREATE DATABASE gamehub;

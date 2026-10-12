@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: efcore-learning-postgres
+    environment:
+      POSTGRES_USER: efcore
+      POSTGRES_PASSWORD: efcore
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - efcore_learning_pgdata:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U efcore -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  efcore_learning_pgdata:
