@@ -1,7 +1,7 @@
 using EfCoreLabs.Labs;
 
 var connectionString = Environment.GetEnvironmentVariable("LABS_CONNECTION_STRING")
-    ?? "Host=localhost;Port=5432;Database=efcore_labs;Username=efcore;Password=efcore";
+    ?? throw new InvalidOperationException("Set LABS_CONNECTION_STRING before running the labs.");
 
 var lab = args.FirstOrDefault()?.ToLowerInvariant() ?? "help";
 
