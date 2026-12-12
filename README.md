@@ -98,28 +98,29 @@ efcore-zero-to-hero/
 
 ## Start PostgreSQL
 
-```bash
+From the repository root, copy `.env.example` to an ignored `.env` file and set `POSTGRES_PASSWORD` to a unique local password. For a fresh setup, this example creates the file without printing the password.
+
+```sh
+if [ ! -f .env ]; then
+    (umask 077; printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 24)" > .env)
+fi
 docker compose up -d postgres
 ```
 
-The init script creates two databases:
+The database listens on loopback port 5432 with the local role `efcore`. The init script creates `efcore_labs` for the disposable exercises and `gamehub` for the API. The environment variable initializes new volumes. An existing PostgreSQL volume keeps the role password it already has until you change it in the database.
 
-- `efcore_labs` — disposable database for isolated experiments
-- `gamehub` — integrated practice application
+Load your locally generated value for the shell examples below.
 
-Default local credentials are deliberately simple for learning only:
-
-```text
-Username: efcore
-Password: efcore
-Port: 5432
+```sh
+set -a
+. ./.env
+set +a
 ```
-
-Do not use these credentials in a real environment.
 
 ## Run the labs
 
 ```bash
+export LABS_CONNECTION_STRING="Host=127.0.0.1;Port=5432;Database=efcore_labs;Username=efcore;Password=$POSTGRES_PASSWORD"
 cd labs/EfCoreLabs
 dotnet restore
 dotnet run -- 01
@@ -148,6 +149,7 @@ dotnet run -- all
 ## Run GameHub
 
 ```bash
+export ConnectionStrings__DefaultConnection="Host=127.0.0.1;Port=5432;Database=gamehub;Username=efcore;Password=$POSTGRES_PASSWORD"
 cd src/GameHub
 
 dotnet restore
@@ -162,14 +164,6 @@ dotnet ef database update \
 
 dotnet run --project GameHub.API
 ```
-
-Default API connection string:
-
-```text
-Host=localhost;Port=5432;Database=gamehub;Username=efcore;Password=efcore
-```
-
-Override it with normal ASP.NET Core configuration/environment variables in real usage.
 
 ## Why GameHub?
 

@@ -5,4 +5,8 @@
 *.user
 *.suo
 .env
+.env.*
+!.env.example
 .DS_Store
+*.dump
+*.backup
